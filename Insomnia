@@ -1,0 +1,82 @@
+# =========================================
+# AI-BASED INSOMNIA SUPPORT CHATBOT
+# =========================================
+# Author: Shaik Naseem Akthar
+# Description: AI chatbot that uses Emotion Analysis (EA) and NLP 
+# to help insomnia patients with personalized support.
+# =========================================
+
+from textblob import TextBlob
+import random
+import time
+
+# Function for smooth typing effect
+def slow_print(text):
+    for char in text:
+        print(char, end='', flush=True)
+        time.sleep(0.02)
+    print()
+
+# Sample relaxation tips and motivational lines
+tips = [
+    "Try deep breathing — inhale 4 sec, hold 7 sec, exhale 8 sec.",
+    "Avoid screens 30 minutes before bed. Blue light delays sleep hormones.",
+    "Write down your thoughts to relax your mind before sleeping.",
+    "Listen to calm music or guided meditation before bed.",
+    "Maintain a consistent sleep schedule — go to bed and wake up at the same time daily.",
+]
+
+motivation = [
+    "Your mind deserves rest as much as your body.",
+    "Remember, sleepless nights don’t define you. You’re doing your best.",
+    "Even a few minutes of relaxation can make a difference.",
+    "Be gentle with yourself — peace takes time.",
+]
+
+def get_emotion(user_input):
+    """Analyze user emotion using TextBlob sentiment polarity"""
+    blob = TextBlob(user_input)
+    polarity = blob.sentiment.polarity
+
+    if polarity > 0.3:
+        return "positive"
+    elif polarity < -0.3:
+        return "negative"
+    else:
+        return "neutral"
+
+def insomnia_chatbot():
+    slow_print("💤 Welcome to the AI-Based Insomnia Support Chatbot 💬")
+    name = input("Please enter your name: ")
+    slow_print(f"Hi {name}, I'm Somni — your AI sleep companion 💤")
+    slow_print("How are you feeling tonight?")
+
+    while True:
+        user_input = input(f"{name}: ").lower()
+
+        if user_input in ["exit", "quit", "bye"]:
+            slow_print("Good night 🌙 Stay calm and rest well.")
+            break
+
+        emotion = get_emotion(user_input)
+
+        if "sleep" in user_input or "tired" in user_input:
+            slow_print("I see... it sounds like you’re struggling to relax.")
+            slow_print(random.choice(tips))
+        elif "thank" in user_input:
+            slow_print("You're very welcome. I'm glad I could help 💫")
+        elif "music" in user_input:
+            slow_print("That’s great! Soft instrumental or white noise helps the brain relax.")
+        else:
+            if emotion == "positive":
+                slow_print("That’s good to hear 😊. Keep maintaining that calm mindset before sleep.")
+            elif emotion == "negative":
+                slow_print("I understand... it’s okay to feel low. You're not alone ❤️")
+                slow_print(random.choice(motivation))
+            else:
+                slow_print("Hmm... I understand. Maybe this could help:")
+                slow_print(random.choice(tips))
+
+# Run the chatbot
+if __name__ == "__main__":
+    insomnia_chatbot()
